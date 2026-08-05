@@ -2,13 +2,23 @@ import { useState } from "react";
 import * as motionReact from "motion/react";
 import { Cake, ChevronLeft, ChevronRight, Clock, Gem, MapPin, Shirt, Sparkles, CalendarDays } from "lucide-react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
-import { PremiumButton } from "@/components/ui-premium/PremiumButton";
 import { cn } from "@/lib/utils";
 import type { EventItem, InvitationData } from "@/data/invitation";
 
 const { motion, AnimatePresence } = motionReact;
 
 const ICONS = { sparkles: Sparkles, gem: Gem, cake: Cake } as const;
+
+const GLOW_CSS = `
+@keyframes gold-frame-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200,164,92,0), 0 0 18px 4px rgba(200,164,92,0.15), 0 20px 50px -16px rgba(45,42,38,0.24); }
+  50%       { box-shadow: 0 0 0 2px rgba(200,164,92,0.15), 0 0 30px 8px rgba(200,164,92,0.25), 0 20px 50px -16px rgba(45,42,38,0.24); }
+}
+@keyframes gold-frame-pulse-active {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(200,164,92,0.40), 0 0 28px 8px rgba(200,164,92,0.28), 0 30px 72px -20px rgba(45,42,38,0.35); }
+  50%       { box-shadow: 0 0 0 2px rgba(200,164,92,0.60), 0 0 44px 14px rgba(200,164,92,0.42), 0 30px 72px -20px rgba(45,42,38,0.35); }
+}
+`;
 
 export function EventsSection({ data }: { data: InvitationData }) {
   const { events } = data;
@@ -22,11 +32,12 @@ export function EventsSection({ data }: { data: InvitationData }) {
       className="relative overflow-hidden bg-background px-4 py-24 sm:px-8 lg:py-32"
       aria-label="Events"
     >
+      <style>{GLOW_CSS}</style>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72" style={{ background: "var(--gradient-veil)" }} aria-hidden="true" />
 
       <SectionHeader eyebrow={events.eyebrow} title={events.title} intro={events.intro} />
 
-      {/* Desktop: centred carousel with adjacent previews */}
+      {/* Desktop carousel */}
       <div className="relative mx-auto mt-16 hidden max-w-6xl items-stretch justify-center gap-6 lg:flex">
         {events.items.map((item, i) => {
           const offset = i - active;
@@ -35,7 +46,7 @@ export function EventsSection({ data }: { data: InvitationData }) {
               key={item.id}
               animate={{
                 scale: offset === 0 ? 1 : 0.9,
-                opacity: offset === 0 ? 1 : 0.5,
+                opacity: offset === 0 ? 1 : 0.52,
                 filter: offset === 0 ? "blur(0px)" : "blur(1.5px)",
               }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -48,7 +59,7 @@ export function EventsSection({ data }: { data: InvitationData }) {
         })}
       </div>
 
-      {/* Mobile / tablet: single card with swipe */}
+      {/* Mobile single card */}
       <div className="relative mx-auto mt-14 max-w-md lg:hidden">
         <AnimatePresence mode="wait">
           <motion.div
@@ -70,14 +81,9 @@ export function EventsSection({ data }: { data: InvitationData }) {
         </AnimatePresence>
       </div>
 
+      {/* nav dots */}
       <div className="mt-10 flex items-center justify-center gap-5">
-        <button
-          onClick={() => go(-1)}
-          aria-label="Previous event"
-          className="grid size-11 place-items-center rounded-full border border-border text-[color:var(--ink)]/70 transition-colors hover:border-[color:var(--gold)] hover:text-[color:var(--ink)]"
-        >
-          <ChevronLeft className="size-4" />
-        </button>
+        <NavArrow onClick={() => go(-1)} label="Previous event" dir="left" />
         <div className="flex items-center gap-2">
           {events.items.map((item, i) => (
             <button
@@ -92,15 +98,42 @@ export function EventsSection({ data }: { data: InvitationData }) {
             />
           ))}
         </div>
-        <button
-          onClick={() => go(1)}
-          aria-label="Next event"
-          className="grid size-11 place-items-center rounded-full border border-border text-[color:var(--ink)]/70 transition-colors hover:border-[color:var(--gold)] hover:text-[color:var(--ink)]"
-        >
-          <ChevronRight className="size-4" />
-        </button>
+        <NavArrow onClick={() => go(1)} label="Next event" dir="right" />
       </div>
     </section>
+  );
+}
+
+function NavArrow({ onClick, label, dir }: { onClick: () => void; label: string; dir: "left" | "right" }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      style={{
+        display: "grid",
+        placeItems: "center",
+        width: 44,
+        height: 44,
+        borderRadius: "50%",
+        border: "1px solid rgba(200,164,92,0.35)",
+        background: "transparent",
+        color: "var(--ink)",
+        cursor: "pointer",
+        transition: "border-color 0.3s, box-shadow 0.3s",
+      }}
+      onMouseEnter={(e) => {
+        const el = e.currentTarget as HTMLButtonElement;
+        el.style.borderColor = "var(--gold)";
+        el.style.boxShadow = "0 0 12px 2px rgba(200,164,92,0.3)";
+      }}
+      onMouseLeave={(e) => {
+        const el = e.currentTarget as HTMLButtonElement;
+        el.style.borderColor = "rgba(200,164,92,0.35)";
+        el.style.boxShadow = "none";
+      }}
+    >
+      {dir === "left" ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />}
+    </button>
   );
 }
 
@@ -108,28 +141,103 @@ function EventCard({ item, highlighted }: { item: EventItem; highlighted?: boole
   const Icon = ICONS[item.icon] ?? Sparkles;
   return (
     <article
-      className={cn(
-        "glass lift flex h-full flex-col gap-5 rounded-sm p-8",
-        highlighted && "shadow-[var(--shadow-glow)]",
-      )}
+      className="glass lift flex h-full flex-col gap-5 p-8"
+      style={{
+        borderRadius: "16px",
+        border: highlighted
+          ? "1.5px solid rgba(200,164,92,0.65)"
+          : "1px solid rgba(200,164,92,0.25)",
+        animation: highlighted
+          ? "gold-frame-pulse-active 3s ease-in-out infinite"
+          : "gold-frame-pulse 4s ease-in-out infinite",
+        transition: "border-color 0.6s, box-shadow 0.6s",
+      }}
     >
-      <span className="grid size-14 place-items-center rounded-full border border-border bg-card/70 text-[color:var(--gold-deep)]">
+      {/* icon badge */}
+      <span
+        style={{
+          display: "grid",
+          placeItems: "center",
+          width: 56,
+          height: 56,
+          borderRadius: "50%",
+          border: "1px solid rgba(200,164,92,0.45)",
+          background: "rgba(200,164,92,0.08)",
+          color: "var(--gold-deep)",
+        }}
+      >
         <Icon className="size-5" />
       </span>
-      <h3 className="text-2xl leading-tight">{item.name}</h3>
+
+      {/* heading — glowing gold */}
+      <h3
+        style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "1.5rem",
+          lineHeight: 1.2,
+          background: "linear-gradient(135deg, #8B6A20 0%, #C8A14A 45%, #8B6A20 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          filter: "drop-shadow(0 0 6px rgba(200,160,80,0.3))",
+        }}
+      >
+        {item.name}
+      </h3>
+
       <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
       <span className="gold-rule" aria-hidden="true" />
+
       <dl className="flex flex-col gap-3 text-sm">
         <Row icon={<CalendarDays className="size-4" />} label="Date" value={item.date} />
         <Row icon={<Clock className="size-4" />} label="Time" value={item.time} />
         <Row icon={<MapPin className="size-4" />} label="Venue" value={item.venue} />
         <Row icon={<Shirt className="size-4" />} label="Dress code" value={item.dressCode} />
       </dl>
-      <PremiumButton asChild variant="outline" className="mt-auto w-full">
-        <a href={item.mapsUrl} target="_blank" rel="noopener noreferrer">
-          View Location
-        </a>
-      </PremiumButton>
+
+      {/* capsule gold button */}
+      <a
+        href={item.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        id={`event-location-${item.id}`}
+        style={{
+          marginTop: "auto",
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "100%",
+          padding: "13px 24px",
+          background: "linear-gradient(135deg, #B68A44 0%, #D9BE7A 55%, #B68A44 100%)",
+          backgroundSize: "200% auto",
+          border: "none",
+          borderRadius: "9999px",           /* capsule shape */
+          cursor: "pointer",
+          fontSize: "0.62rem",
+          fontFamily: "var(--font-sans)",
+          letterSpacing: "0.28em",
+          textTransform: "uppercase",
+          color: "#fff8ee",
+          fontWeight: 500,
+          textDecoration: "none",
+          outline: "none",
+          transition: "transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1), background-position 0.4s ease",
+          boxShadow: "0 4px 18px rgba(184,138,68,0.22)",
+        }}
+        onMouseEnter={(e) => {
+          const el = e.currentTarget as HTMLAnchorElement;
+          el.style.transform = "translateY(-3px)";
+          el.style.boxShadow = "0 8px 28px rgba(184,138,68,0.5), 0 0 14px rgba(200,164,92,0.3)";
+          el.style.backgroundPosition = "right center";
+        }}
+        onMouseLeave={(e) => {
+          const el = e.currentTarget as HTMLAnchorElement;
+          el.style.transform = "translateY(0)";
+          el.style.boxShadow = "0 4px 18px rgba(184,138,68,0.22)";
+          el.style.backgroundPosition = "left center";
+        }}
+      >
+        View Location
+      </a>
     </article>
   );
 }

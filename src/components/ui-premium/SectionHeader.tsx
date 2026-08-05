@@ -20,40 +20,146 @@ export function SectionHeader({
   tone = "ink",
   className,
 }: Props) {
+  const isLight = tone === "light";
+  const isCentered = align === "center";
+
   return (
     <motion.header
-      initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
+      initial={{ opacity: 0, y: 32, filter: "blur(10px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "flex max-w-2xl flex-col gap-4",
-        align === "center" ? "mx-auto items-center text-center" : "items-start text-left",
+        "relative flex max-w-3xl flex-col",
+        isCentered ? "mx-auto items-center text-center" : "items-start text-left",
         className,
       )}
     >
-      {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-      <h2
-        className={cn(
-          "text-balance text-4xl leading-[1.08] sm:text-5xl md:text-[3.4rem]",
-          tone === "light" && "text-[color:var(--ivory)]",
-        )}
+      {/* ── eyebrow ── */}
+      {eyebrow ? (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className={cn(
+            "mb-4 flex items-center gap-3",
+            isCentered && "justify-center",
+          )}
+        >
+          {/* left ornament line */}
+          <span
+            aria-hidden="true"
+            style={{
+              display: "inline-block",
+              width: 28,
+              height: 1,
+              background: "linear-gradient(90deg, transparent, var(--gold))",
+              opacity: 0.8,
+            }}
+          />
+          <span
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: "0.62rem",
+              letterSpacing: "0.38em",
+              textTransform: "uppercase",
+              color: "var(--gold-deep)",
+              opacity: 0.9,
+            }}
+          >
+            {eyebrow}
+          </span>
+          {/* right ornament line */}
+          <span
+            aria-hidden="true"
+            style={{
+              display: "inline-block",
+              width: 28,
+              height: 1,
+              background: "linear-gradient(90deg, var(--gold), transparent)",
+              opacity: 0.8,
+            }}
+          />
+        </motion.div>
+      ) : null}
+
+      {/* ── main title ── */}
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        style={{
+          fontFamily: "var(--font-display)",
+          fontWeight: 400,
+          fontSize: "clamp(2.2rem, 5vw, 3.6rem)",
+          lineHeight: 1.06,
+          letterSpacing: "-0.015em",
+          color: isLight ? "var(--ivory)" : "var(--ink)",
+          position: "relative",
+          marginBottom: "1rem",
+        }}
       >
         {title}
-      </h2>
-      <span
-        className={cn("gold-rule w-24", align === "center" ? "mx-auto" : "")}
+      </motion.h2>
+
+      {/* ── gold ornament rule ── */}
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformOrigin: isCentered ? "center" : "left" }}
+        className={cn(isCentered && "mx-auto")}
         aria-hidden="true"
-      />
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            justifyContent: isCentered ? "center" : "flex-start",
+          }}
+        >
+          <span
+            style={{
+              display: "inline-block",
+              height: 1,
+              width: 40,
+              background: `linear-gradient(90deg, ${isCentered ? "transparent," : ""} var(--gold), transparent)`,
+            }}
+          />
+          {/* diamond */}
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+            <rect x="4" y="0" width="5.66" height="5.66" rx="0.4" transform="rotate(45 4 0)" fill="var(--gold)" opacity="0.8" />
+          </svg>
+          <span
+            style={{
+              display: "inline-block",
+              height: 1,
+              width: 40,
+              background: "linear-gradient(90deg, transparent, var(--gold), transparent)",
+            }}
+          />
+        </div>
+      </motion.div>
+
+      {/* ── intro text ── */}
       {intro ? (
-        <p
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          style={{ marginTop: "1rem" }}
           className={cn(
             "max-w-xl text-pretty text-sm leading-relaxed sm:text-base",
-            tone === "light" ? "text-[color:var(--ivory)]/70" : "text-muted-foreground",
+            isLight ? "text-[color:var(--ivory)]/70" : "text-muted-foreground",
           )}
         >
           {intro}
-        </p>
+        </motion.p>
       ) : null}
     </motion.header>
   );

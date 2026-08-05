@@ -16,6 +16,21 @@ function diff(targetISO: string) {
   };
 }
 
+const EXTRA_CSS = `
+@keyframes particle-float {
+  0%, 100% { transform: translateY(0) scale(1);   opacity: 0.7; }
+  50%       { transform: translateY(-18px) scale(1.3); opacity: 1; }
+}
+@keyframes particle-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200,164,92,0); }
+  50%       { box-shadow: 0 0 10px 4px rgba(200,164,92,0.55); }
+}
+@keyframes countdown-glow-pulse {
+  0%, 100% { box-shadow: 0 0 14px 2px rgba(200,164,92,0.18), inset 0 0 14px 0 rgba(200,164,92,0.07); }
+  50%       { box-shadow: 0 0 32px 8px rgba(200,164,92,0.38), inset 0 0 22px 4px rgba(200,164,92,0.14); }
+}
+`;
+
 export function CountdownSection({ data }: { data: InvitationData }) {
   const { countdown } = data;
   const [now, setNow] = useState(() => diff(countdown.targetISO));
@@ -45,24 +60,57 @@ export function CountdownSection({ data }: { data: InvitationData }) {
       style={{ background: "var(--gradient-ivory)" }}
       aria-label="Countdown"
     >
+      <style>{EXTRA_CSS}</style>
+
+      {/* Background floral mandala — more opaque */}
       <BlurredFloral />
+
+      {/* Glowing particles */}
       <Particles />
 
       <SectionHeader eyebrow={countdown.eyebrow} title={countdown.title} />
 
-      <div className="relative mx-auto mt-16 grid max-w-3xl grid-cols-4 gap-2 sm:gap-5">
+      <div className="relative mx-auto mt-16 grid max-w-3xl grid-cols-4 gap-3 sm:gap-6">
         {cells.map((c, i) => (
           <motion.div
             key={c.label}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ scale: 1.04 }}
-            className="glass animate-floaty flex flex-col items-center justify-center rounded-sm px-1 py-6 transition-shadow duration-500 hover:shadow-[var(--shadow-glow)] sm:py-10"
-            style={{ animationDelay: `${i * 0.6}s` }}
+            transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ scale: 1.06, y: -4 }}
+            className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl px-2 py-7 sm:py-12"
+            style={{
+              /* glassmorphism layer */
+              background: "linear-gradient(145deg, rgba(255,252,240,0.85) 0%, rgba(255,248,220,0.65) 100%)",
+              backdropFilter: "blur(12px)",
+              border: "1.5px solid rgba(200,164,92,0.45)",
+              animation: `countdown-glow-pulse ${4 + i * 0.5}s ease-in-out ${i * 0.3}s infinite`,
+              transition: "box-shadow 0.4s",
+            }}
           >
-            <div className="relative h-[1.15em] w-full overflow-hidden text-center font-display text-4xl leading-none text-[color:var(--ink)] sm:text-6xl">
+            {/* corner ornament top-left */}
+            <span aria-hidden="true" style={{ position: "absolute", top: 8, left: 8, width: 10, height: 10, borderTop: "1.5px solid rgba(200,164,92,0.5)", borderLeft: "1.5px solid rgba(200,164,92,0.5)" }} />
+            {/* corner ornament top-right */}
+            <span aria-hidden="true" style={{ position: "absolute", top: 8, right: 8, width: 10, height: 10, borderTop: "1.5px solid rgba(200,164,92,0.5)", borderRight: "1.5px solid rgba(200,164,92,0.5)" }} />
+            {/* corner ornament bottom-left */}
+            <span aria-hidden="true" style={{ position: "absolute", bottom: 8, left: 8, width: 10, height: 10, borderBottom: "1.5px solid rgba(200,164,92,0.5)", borderLeft: "1.5px solid rgba(200,164,92,0.5)" }} />
+            {/* corner ornament bottom-right */}
+            <span aria-hidden="true" style={{ position: "absolute", bottom: 8, right: 8, width: 10, height: 10, borderBottom: "1.5px solid rgba(200,164,92,0.5)", borderRight: "1.5px solid rgba(200,164,92,0.5)" }} />
+
+            {/* number flip */}
+            <div
+              className="relative h-[1.15em] w-full overflow-hidden text-center tabular-nums"
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1.8rem, 6vw, 3.5rem)",
+                lineHeight: "1.1",
+                background: "linear-gradient(135deg, #8B6A20 0%, #C8A14A 50%, #8B6A20 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                filter: "drop-shadow(0 0 8px rgba(200,160,80,0.5))",
+              }}
+            >
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={`${c.label}-${c.value}`}
@@ -70,13 +118,25 @@ export function CountdownSection({ data }: { data: InvitationData }) {
                   animate={{ y: "0%", opacity: 1 }}
                   exit={{ y: "-60%", opacity: 0 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 tabular-nums"
+                  className="absolute inset-0"
                 >
                   {mounted ? String(c.value).padStart(2, "0") : "--"}
                 </motion.span>
               </AnimatePresence>
             </div>
-            <span className="mt-4 text-[0.55rem] uppercase tracking-[0.24em] text-[color:var(--gold-deep)] sm:text-[0.65rem]">
+
+            {/* label */}
+            <span
+              className="mt-4"
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: "clamp(0.48rem, 1.3vw, 0.6rem)",
+                letterSpacing: "0.26em",
+                textTransform: "uppercase",
+                color: "var(--gold-deep)",
+                filter: "drop-shadow(0 0 4px rgba(200,160,80,0.4))",
+              }}
+            >
               {c.label}
             </span>
           </motion.div>
@@ -91,18 +151,34 @@ function BlurredFloral() {
     <svg
       viewBox="0 0 400 400"
       aria-hidden="true"
-      className="pointer-events-none absolute left-1/2 top-1/2 size-[46rem] -translate-x-1/2 -translate-y-1/2 text-[color:var(--gold)] opacity-25 blur-[3px]"
+      /* opacity bumped from 0.25 → 0.55, blur reduced from 3px → 1.5px */
+      className="pointer-events-none absolute left-1/2 top-1/2 size-[50rem] -translate-x-1/2 -translate-y-1/2 text-[color:var(--gold)] opacity-55"
+      style={{ filter: "blur(1.5px)" }}
       fill="none"
     >
-      {Array.from({ length: 12 }).map((_, i) => (
+      {Array.from({ length: 16 }).map((_, i) => (
         <ellipse
           key={i}
           cx="200"
           cy="200"
-          rx="46"
-          ry="150"
+          rx="48"
+          ry="155"
           stroke="currentColor"
-          strokeWidth="0.7"
+          strokeWidth="0.8"
+          transform={`rotate(${i * 11.25} 200 200)`}
+        />
+      ))}
+      {/* inner smaller ring */}
+      {Array.from({ length: 12 }).map((_, i) => (
+        <ellipse
+          key={`i${i}`}
+          cx="200"
+          cy="200"
+          rx="28"
+          ry="90"
+          stroke="currentColor"
+          strokeWidth="0.5"
+          opacity="0.6"
           transform={`rotate(${i * 15} 200 200)`}
         />
       ))}
@@ -111,23 +187,27 @@ function BlurredFloral() {
 }
 
 function Particles() {
-  const dots = Array.from({ length: 18 }, (_, i) => ({
+  const dots = Array.from({ length: 28 }, (_, i) => ({
     id: i,
     left: (i * 53) % 100,
     top: (i * 29) % 100,
-    dur: 6 + (i % 5),
-    delay: (i % 7) * 0.4,
+    size: i % 3 === 0 ? 5 : i % 3 === 1 ? 3 : 2,
+    dur: 5 + (i % 5) * 1.2,
+    delay: (i % 7) * 0.35,
   }));
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
       {dots.map((d) => (
         <span
           key={d.id}
-          className="absolute size-1 rounded-full bg-[color:var(--gold)]/50"
+          className="absolute rounded-full bg-[color:var(--gold)]"
           style={{
             left: `${d.left}%`,
             top: `${d.top}%`,
-            animation: `floaty ${d.dur}s ease-in-out ${d.delay}s infinite`,
+            width: d.size,
+            height: d.size,
+            opacity: 0.65,
+            animation: `particle-float ${d.dur}s ease-in-out ${d.delay}s infinite, particle-pulse ${d.dur * 1.4}s ease-in-out ${d.delay}s infinite`,
           }}
         />
       ))}

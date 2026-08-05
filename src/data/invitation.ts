@@ -169,7 +169,7 @@ export const invitationData: InvitationData = {
     shlokTransliteration: "Vakratunda Mahakaya Suryakoti Samaprabha",
     shlokMeaning: "May all our endeavours be free of obstacles, always.",
     greetingPrefix: "Welcome",
-    title: "Happy Engagement",
+    title: "Engagement Ceremony",
     ctaLabel: "View Invitation",
   },
 
