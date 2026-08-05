@@ -8,11 +8,11 @@ const { motion, AnimatePresence } = motionReact;
 type Props = {
   open: boolean;
   onClose: () => void;
-  title?: string;
-  eyebrow?: string;
+  title?: string | undefined;
+  eyebrow?: string | undefined;
   children: React.ReactNode;
-  className?: string;
-  labelledBy?: string;
+  className?: string | undefined;
+  labelledBy?: string | undefined;
 };
 
 export function Modal({ open, onClose, title, eyebrow, children, className }: Props) {
