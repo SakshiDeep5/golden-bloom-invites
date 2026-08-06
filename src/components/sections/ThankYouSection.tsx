@@ -1,5 +1,7 @@
 import * as motionReact from "motion/react";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion } = motionReact;
 
