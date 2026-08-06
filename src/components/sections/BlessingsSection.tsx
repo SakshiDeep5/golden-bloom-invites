@@ -38,7 +38,9 @@ export function BlessingsSection({ data }: { data: InvitationData }) {
       className="relative overflow-hidden bg-background px-4 py-24 sm:px-8 lg:py-32"
       aria-label="Blessings"
     >
+      <SectionDecor variant="blessings" />
       <SectionHeader eyebrow={blessings.eyebrow} title={blessings.title} intro={blessings.intro} />
+
 
       <motion.form
         onSubmit={submit}
