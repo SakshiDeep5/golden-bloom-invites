@@ -256,6 +256,91 @@
   }
 }
 
+/* ─── Luxury glow system ─── */
+
+@keyframes heading-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes gold-frame-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px oklch(0.719 0.086 82 / 0.22),
+      0 0 22px -8px oklch(0.719 0.086 82 / 0.35),
+      0 24px 56px -34px oklch(0.298 0.026 63 / 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px oklch(0.719 0.086 82 / 0.45),
+      0 0 34px -4px oklch(0.719 0.086 82 / 0.5),
+      0 24px 56px -30px oklch(0.298 0.026 63 / 0.55);
+  }
+}
+
+@keyframes gold-frame-pulse-active {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1.5px oklch(0.719 0.086 82 / 0.5),
+      0 0 38px -4px oklch(0.719 0.086 82 / 0.5),
+      0 30px 70px -34px oklch(0.298 0.026 63 / 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px oklch(0.719 0.086 82 / 0.8),
+      0 0 60px 2px oklch(0.719 0.086 82 / 0.62),
+      0 30px 70px -30px oklch(0.298 0.026 63 / 0.65);
+  }
+}
+
+
+@keyframes card-frame-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px oklch(0.719 0.086 82 / 0.28),
+      0 0 22px -6px oklch(0.719 0.086 82 / 0.35),
+      0 26px 60px -34px oklch(0.298 0.026 63 / 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px oklch(0.719 0.086 82 / 0.55),
+      0 0 40px -4px oklch(0.719 0.086 82 / 0.55),
+      0 26px 60px -34px oklch(0.298 0.026 63 / 0.55);
+  }
+}
+
+@keyframes btn-glow-pulse {
+  0%, 100% { box-shadow: 0 6px 20px -6px oklch(0.601 0.093 74 / 0.5), 0 0 0 0 oklch(0.719 0.086 82 / 0); }
+  50%      { box-shadow: 0 10px 30px -6px oklch(0.601 0.093 74 / 0.6), 0 0 22px 4px oklch(0.719 0.086 82 / 0.45); }
+}
+
+@utility glow-heading {
+  text-wrap: balance;
+}
+
+/* Capsule, glowing luxury card frame */
+@utility card-lux {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid oklch(0.719 0.086 82 / 0.4);
+  background:
+    linear-gradient(145deg, oklch(1 0 0 / 0.72) 0%, oklch(0.97 0.02 86 / 0.55) 100%);
+  backdrop-filter: blur(14px) saturate(150%);
+  animation: card-frame-glow 6s ease-in-out infinite;
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.6s ease;
+  &:hover {
+    transform: translateY(-6px);
+    border-color: oklch(0.719 0.086 82 / 0.75);
+  }
+}
+
+@utility gold-emboss {
+  background-image:
+    repeating-linear-gradient(45deg, oklch(0.719 0.086 82 / 0.05) 0 2px, transparent 2px 6px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -265,3 +350,4 @@
     transition-duration: 0.01ms !important;
   }
 }
+

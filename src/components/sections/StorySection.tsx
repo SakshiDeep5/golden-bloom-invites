@@ -2,7 +2,9 @@ import { useState, useRef } from "react";
 import * as motionReact from "motion/react";
 import { useInView } from "motion/react";
 import { Lightbox } from "@/components/ui-premium/Lightbox";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion, AnimatePresence } = motionReact;
 
@@ -490,6 +492,8 @@ export function StorySection({ data }: { data: InvitationData }) {
         padding: "80px 0 100px",
       }}
     >
+      <SectionDecor variant="story" />
+
       {/* ── paper grain texture overlay ── */}
       <div
         aria-hidden="true"

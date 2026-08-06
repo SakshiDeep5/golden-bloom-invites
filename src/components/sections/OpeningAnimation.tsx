@@ -85,15 +85,41 @@ export function OpeningAnimation({ onComplete }: Props) {
             5.05,
           )
           .to("#mandala", { opacity: 0.4, scale: 1, rotate: 0, duration: 1.3 }, 4.8)
-          .to("#glitter", { opacity: 1, duration: 0.5 }, 5.0);
+          .to("#glitter", { opacity: 1, duration: 0.5 }, 5.0)
+          .fromTo(
+            "#halo-1",
+            { opacity: 0.6, scale: 0.2 },
+            { opacity: 0, scale: 4.2, duration: 1.6, ease: "power2.out" },
+            5.0,
+          )
+          .fromTo(
+            "#halo-2",
+            { opacity: 0.45, scale: 0.2 },
+            { opacity: 0, scale: 5.4, duration: 1.9, ease: "power2.out" },
+            5.35,
+          );
 
-        // 5.4–6.5 : rings rise, golden bloom takes over
-        tl.to("#stage", { y: -110, scale: 1.02, duration: 1.1, ease: "power2.inOut" }, 5.5)
-          .to("#bloom", { opacity: 1, scale: 7, duration: 1.1, ease: "power2.in" }, 5.6)
-          .to("#veil", { opacity: 1, duration: 0.6 }, 6.1);
+        // 5.4–7.4 : rings rise, monogram reveal, golden bloom takes over
+        tl.to("#stage", { y: -130, scale: 1.02, duration: 1.2, ease: "power2.inOut" }, 5.5)
+          .fromTo(
+            "#monogram",
+            { opacity: 0, y: 26, filter: "blur(14px)", letterSpacing: "0.5em" },
+            { opacity: 1, y: 0, filter: "blur(0px)", letterSpacing: "0.18em", duration: 1.3, ease: "power3.out" },
+            5.9,
+          )
+          .fromTo(
+            "#monogram-rule",
+            { scaleX: 0, opacity: 0 },
+            { scaleX: 1, opacity: 1, duration: 1, ease: "power2.out" },
+            6.3,
+          )
+          .to("#monogram", { opacity: 0, y: -18, duration: 0.7 }, 7.6)
+          .to("#bloom", { opacity: 1, scale: 8, duration: 1.2, ease: "power2.in" }, 7.5)
+          .to("#veil", { opacity: 1, duration: 0.7 }, 8.0);
       }, root);
 
-      timer = window.setTimeout(finish, 6800);
+      timer = window.setTimeout(finish, 8700);
+
     });
 
     return () => {
@@ -175,6 +201,19 @@ export function OpeningAnimation({ onComplete }: Props) {
               </div>
 
               <div
+                id="halo-1"
+                aria-hidden="true"
+                className="pointer-events-none absolute size-40 rounded-full opacity-0"
+                style={{ border: "1px solid oklch(0.86 0.07 86 / 0.55)", boxShadow: "0 0 40px oklch(0.86 0.07 86 / 0.35)" }}
+              />
+              <div
+                id="halo-2"
+                aria-hidden="true"
+                className="pointer-events-none absolute size-40 rounded-full opacity-0"
+                style={{ border: "1px dashed oklch(0.86 0.07 86 / 0.4)" }}
+              />
+
+              <div
                 id="glitter"
                 className="pointer-events-none absolute inset-0 opacity-0"
                 aria-hidden="true"
@@ -186,6 +225,37 @@ export function OpeningAnimation({ onComplete }: Props) {
               />
             </div>
           </div>
+
+          {/* monogram reveal */}
+          <div
+            id="monogram"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-[22%] flex flex-col items-center gap-4 opacity-0"
+          >
+            <span
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1.6rem, 5vw, 3rem)",
+                backgroundImage: "linear-gradient(105deg,#B8904A,#FFF3D2,#E0BE7A,#FFF3D2,#B8904A)",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                filter: "drop-shadow(0 0 22px rgba(231,204,141,0.6))",
+              }}
+            >
+              Save The Date
+            </span>
+            <span
+              id="monogram-rule"
+              style={{
+                display: "block",
+                height: 1,
+                width: "min(46vw, 260px)",
+                background: "linear-gradient(90deg, transparent, oklch(0.86 0.07 86 / 0.9), transparent)",
+              }}
+            />
+          </div>
+
 
           <div
             id="bloom"

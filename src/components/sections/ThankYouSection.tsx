@@ -1,5 +1,7 @@
 import * as motionReact from "motion/react";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion } = motionReact;
 
@@ -22,6 +24,9 @@ export function ThankYouSection({ data }: { data: InvitationData }) {
       style={{ background: "var(--gradient-ivory)" }}
       aria-label="Thank you"
     >
+      <SectionDecor variant="thankyou" />
+
+
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {PETALS.map((p) => (
           <span

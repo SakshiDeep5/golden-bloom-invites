@@ -2,7 +2,9 @@ import { useState } from "react";
 import * as motionReact from "motion/react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { Modal } from "@/components/ui-premium/Modal";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { FamilySide, InvitationData } from "@/data/invitation";
+
 
 const { motion } = motionReact;
 
@@ -21,10 +23,12 @@ export function FamilySection({ data }: { data: InvitationData }) {
   return (
     <section
       id="family"
-      className="relative bg-[color:var(--sand)] px-4 py-24 sm:px-8 lg:py-32"
+      className="relative overflow-hidden bg-[color:var(--sand)] px-4 py-24 sm:px-8 lg:py-32"
       aria-label="Meet the family"
     >
       <style>{GLOW_CSS}</style>
+      <SectionDecor variant="family" />
+
       <SectionHeader eyebrow={family.eyebrow} title={family.title} intro={family.intro} />
 
       <div className="mx-auto mt-16 grid max-w-5xl gap-8 md:grid-cols-2">

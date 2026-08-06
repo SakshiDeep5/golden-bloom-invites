@@ -4,7 +4,9 @@ import { Heart, CheckCircle2 } from "lucide-react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { PremiumButton } from "@/components/ui-premium/PremiumButton";
 import { cn } from "@/lib/utils";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion, AnimatePresence } = motionReact;
 
@@ -81,7 +83,9 @@ export function RsvpSection({ data }: { data: InvitationData }) {
       className="relative overflow-hidden bg-[color:var(--sand)] px-4 py-24 sm:px-8 lg:py-32"
       aria-label="RSVP"
     >
+      <SectionDecor variant="rsvp" />
       <SectionHeader eyebrow={rsvp.eyebrow} title={rsvp.title} intro={rsvp.intro} />
+
 
       <div className="mx-auto mt-16 max-w-xl text-center relative min-h-[300px]">
         <AnimatePresence mode="wait">

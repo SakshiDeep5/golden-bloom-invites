@@ -3,7 +3,9 @@ import * as motionReact from "motion/react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { Lightbox } from "@/components/ui-premium/Lightbox";
 import { cn } from "@/lib/utils";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion } = motionReact;
 
@@ -20,10 +22,12 @@ export function GallerySection({ data }: { data: InvitationData }) {
   return (
     <section
       id="gallery"
-      className="relative bg-background px-4 py-24 sm:px-8 lg:py-32"
+      className="relative overflow-hidden px-4 py-24 sm:px-8 lg:py-32"
       aria-label="Memories gallery"
     >
-      <SectionHeader eyebrow={gallery.eyebrow} title={gallery.title} intro={gallery.intro} />
+      <SectionDecor variant="gallery" />
+      <SectionHeader eyebrow={gallery.eyebrow} title={gallery.title} intro={gallery.intro} tone="light" />
+
 
       <div className="mx-auto mt-16 grid max-w-5xl auto-rows-[minmax(0,_1fr)] grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
         {gallery.items.map((item, i) => (

@@ -2,7 +2,9 @@ import * as motionReact from "motion/react";
 import { CalendarDays, MapPin } from "lucide-react";
 import { scrollToSection } from "@/hooks/useLenis";
 import { personalize } from "@/hooks/useGuestName";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 import background from "@/assets/background.jpg";
 
 const { motion } = motionReact;
@@ -29,7 +31,9 @@ export function WelcomeSection({ data, guestName }: Props) {
       style={{ background: "var(--gradient-ivory)" }}
       aria-label="Welcome"
     >
+      <SectionDecor variant="welcome" />
       {/* existing section background veil — unchanged */}
+
       <div
         className="pointer-events-none absolute inset-0"
         style={{ background: "var(--gradient-veil)" }}

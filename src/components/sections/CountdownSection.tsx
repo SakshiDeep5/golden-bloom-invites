@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import * as motionReact from "motion/react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
+import { SectionDecor, GoldDivider } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
 
-const { motion, AnimatePresence } = motionReact;
+const { motion } = motionReact;
 
 function diff(targetISO: string) {
   const ms = Math.max(0, new Date(targetISO).getTime() - Date.now());
@@ -17,17 +18,31 @@ function diff(targetISO: string) {
 }
 
 const EXTRA_CSS = `
-@keyframes particle-float {
-  0%, 100% { transform: translateY(0) scale(1);   opacity: 0.7; }
-  50%       { transform: translateY(-18px) scale(1.3); opacity: 1; }
+@keyframes cd-card-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(231,204,141,0.28),
+      0 0 26px -4px rgba(231,204,141,0.30),
+      inset 0 1px 0 rgba(255,246,222,0.30),
+      inset 0 -24px 40px -28px rgba(231,204,141,0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px rgba(231,204,141,0.62),
+      0 0 48px 2px rgba(231,204,141,0.45),
+      inset 0 1px 0 rgba(255,246,222,0.45),
+      inset 0 -24px 46px -24px rgba(231,204,141,0.7);
+  }
 }
-@keyframes particle-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(200,164,92,0); }
-  50%       { box-shadow: 0 0 10px 4px rgba(200,164,92,0.55); }
+@keyframes cd-halo {
+  0%, 100% { opacity: 0.35; transform: translate(-50%,-50%) scale(1); }
+  50%      { opacity: 0.75; transform: translate(-50%,-50%) scale(1.16); }
 }
-@keyframes countdown-glow-pulse {
-  0%, 100% { box-shadow: 0 0 14px 2px rgba(200,164,92,0.18), inset 0 0 14px 0 rgba(200,164,92,0.07); }
-  50%       { box-shadow: 0 0 32px 8px rgba(200,164,92,0.38), inset 0 0 22px 4px rgba(200,164,92,0.14); }
+@keyframes cd-ring-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes cd-sheen {
+  0%   { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  35%  { opacity: 0.55; }
+  100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
 }
 `;
 
@@ -56,85 +71,135 @@ export function CountdownSection({ data }: { data: InvitationData }) {
   return (
     <section
       id="countdown"
-      className="relative overflow-hidden px-4 py-24 sm:px-8 lg:py-32"
-      style={{ background: "var(--gradient-ivory)" }}
+      className="relative overflow-hidden px-4 py-28 sm:px-8 lg:py-36"
       aria-label="Countdown"
     >
       <style>{EXTRA_CSS}</style>
+      <SectionDecor variant="countdown" />
 
-      {/* Background floral mandala — more opaque */}
-      <BlurredFloral />
+      <SectionHeader eyebrow={countdown.eyebrow} title={countdown.title} tone="light" />
 
-      {/* Glowing particles */}
-      <Particles />
+      <div className="relative mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+        {/* radial light behind the cards */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2"
+          style={{
+            width: "42rem",
+            height: "22rem",
+            borderRadius: "50%",
+            background: "radial-gradient(ellipse, rgba(255,220,150,0.30) 0%, rgba(255,205,120,0.10) 45%, transparent 72%)",
+            filter: "blur(24px)",
+            animation: "cd-halo 6s ease-in-out infinite",
+          }}
+        />
 
-      <SectionHeader eyebrow={countdown.eyebrow} title={countdown.title} />
-
-      <div className="relative mx-auto mt-16 grid max-w-3xl grid-cols-4 gap-3 sm:gap-6">
         {cells.map((c, i) => (
           <motion.div
             key={c.label}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 34, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ scale: 1.06, y: -4 }}
-            className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl px-2 py-7 sm:py-12"
+            transition={{ duration: 0.9, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ scale: 1.05, y: -6 }}
+            className="relative flex flex-col items-center justify-center overflow-hidden px-2 py-8 sm:py-12"
             style={{
-              /* glassmorphism layer */
-              background: "linear-gradient(145deg, rgba(255,252,240,0.85) 0%, rgba(255,248,220,0.65) 100%)",
-              backdropFilter: "blur(12px)",
-              border: "1.5px solid rgba(200,164,92,0.45)",
-              animation: `countdown-glow-pulse ${4 + i * 0.5}s ease-in-out ${i * 0.3}s infinite`,
-              transition: "box-shadow 0.4s",
+              borderRadius: "1.5rem",
+              background:
+                "linear-gradient(160deg, rgba(70,57,34,0.72) 0%, rgba(44,36,23,0.78) 55%, rgba(58,46,27,0.72) 100%)",
+              backdropFilter: "blur(14px) saturate(150%)",
+              border: "1px solid rgba(231,204,141,0.40)",
+              animation: `cd-card-glow ${4 + i * 0.5}s ease-in-out ${i * 0.3}s infinite`,
             }}
           >
-            {/* corner ornament top-left */}
-            <span aria-hidden="true" style={{ position: "absolute", top: 8, left: 8, width: 10, height: 10, borderTop: "1.5px solid rgba(200,164,92,0.5)", borderLeft: "1.5px solid rgba(200,164,92,0.5)" }} />
-            {/* corner ornament top-right */}
-            <span aria-hidden="true" style={{ position: "absolute", top: 8, right: 8, width: 10, height: 10, borderTop: "1.5px solid rgba(200,164,92,0.5)", borderRight: "1.5px solid rgba(200,164,92,0.5)" }} />
-            {/* corner ornament bottom-left */}
-            <span aria-hidden="true" style={{ position: "absolute", bottom: 8, left: 8, width: 10, height: 10, borderBottom: "1.5px solid rgba(200,164,92,0.5)", borderLeft: "1.5px solid rgba(200,164,92,0.5)" }} />
-            {/* corner ornament bottom-right */}
-            <span aria-hidden="true" style={{ position: "absolute", bottom: 8, right: 8, width: 10, height: 10, borderBottom: "1.5px solid rgba(200,164,92,0.5)", borderRight: "1.5px solid rgba(200,164,92,0.5)" }} />
+            {/* rotating ornamental ring */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2"
+              style={{
+                width: "9rem",
+                height: "9rem",
+                marginLeft: "-4.5rem",
+                marginTop: "-4.5rem",
+                borderRadius: "50%",
+                border: "1px dashed rgba(231,204,141,0.22)",
+                animation: `cd-ring-spin ${28 + i * 6}s linear infinite`,
+              }}
+            />
+
+            {/* sheen sweep */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 w-1/3"
+              style={{
+                background: "linear-gradient(90deg, transparent, rgba(255,244,214,0.22), transparent)",
+                animation: `cd-sheen ${7 + i}s ease-in-out ${i * 1.1}s infinite`,
+              }}
+            />
+
+            {/* corner ornaments */}
+            {([
+              { top: 10, left: 10, bt: 1, bl: 1 },
+              { top: 10, right: 10, bt: 1, br: 1 },
+              { bottom: 10, left: 10, bb: 1, bl: 1 },
+              { bottom: 10, right: 10, bb: 1, br: 1 },
+            ] as Array<{ top?: number; left?: number; right?: number; bottom?: number; bt?: number; bl?: number; br?: number; bb?: number }>).map((o, k) => (
+
+              <span
+                key={k}
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: o.top,
+                  left: o.left,
+                  right: o.right,
+                  bottom: o.bottom,
+                  width: 12,
+                  height: 12,
+                  borderTop: o.bt ? "1px solid rgba(231,204,141,0.6)" : undefined,
+                  borderBottom: o.bb ? "1px solid rgba(231,204,141,0.6)" : undefined,
+                  borderLeft: o.bl ? "1px solid rgba(231,204,141,0.6)" : undefined,
+                  borderRight: o.br ? "1px solid rgba(231,204,141,0.6)" : undefined,
+                }}
+              />
+            ))}
 
             {/* number flip */}
             <div
               className="relative h-[1.15em] w-full overflow-hidden text-center tabular-nums"
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "clamp(1.8rem, 6vw, 3.5rem)",
+                fontSize: "clamp(2.4rem, 7vw, 4rem)",
                 lineHeight: "1.1",
-                background: "linear-gradient(135deg, #8B6A20 0%, #C8A14A 50%, #8B6A20 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                filter: "drop-shadow(0 0 8px rgba(200,160,80,0.5))",
+                filter: "drop-shadow(0 0 16px rgba(240,208,140,0.55))",
               }}
             >
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={`${c.label}-${c.value}`}
-                  initial={{ y: "60%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  exit={{ y: "-60%", opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0"
-                >
-                  {mounted ? String(c.value).padStart(2, "0") : "--"}
-                </motion.span>
-              </AnimatePresence>
+              <span className="block" style={{ color: "#F6E3B6" }}>
+                {mounted ? String(c.value).padStart(2, "0") : "--"}
+              </span>
+
+
             </div>
 
-            {/* label */}
             <span
-              className="mt-4"
+              aria-hidden="true"
+              className="mt-4 block"
+              style={{
+                height: 1,
+                width: "44%",
+                background: "linear-gradient(90deg, transparent, rgba(231,204,141,0.75), transparent)",
+              }}
+            />
+
+            <span
+              className="mt-3"
               style={{
                 fontFamily: "var(--font-sans)",
-                fontSize: "clamp(0.48rem, 1.3vw, 0.6rem)",
-                letterSpacing: "0.26em",
+                fontSize: "clamp(0.5rem, 1.3vw, 0.62rem)",
+                letterSpacing: "0.32em",
                 textTransform: "uppercase",
-                color: "var(--gold-deep)",
-                filter: "drop-shadow(0 0 4px rgba(200,160,80,0.4))",
+                color: "#EBD6A6",
+                filter: "drop-shadow(0 0 8px rgba(231,204,141,0.45))",
               }}
             >
               {c.label}
@@ -142,75 +207,8 @@ export function CountdownSection({ data }: { data: InvitationData }) {
           </motion.div>
         ))}
       </div>
+
+      <GoldDivider style={{ marginTop: "3.5rem" }} />
     </section>
-  );
-}
-
-function BlurredFloral() {
-  return (
-    <svg
-      viewBox="0 0 400 400"
-      aria-hidden="true"
-      /* opacity bumped from 0.25 → 0.55, blur reduced from 3px → 1.5px */
-      className="pointer-events-none absolute left-1/2 top-1/2 size-[50rem] -translate-x-1/2 -translate-y-1/2 text-[color:var(--gold)] opacity-55"
-      style={{ filter: "blur(1.5px)" }}
-      fill="none"
-    >
-      {Array.from({ length: 16 }).map((_, i) => (
-        <ellipse
-          key={i}
-          cx="200"
-          cy="200"
-          rx="48"
-          ry="155"
-          stroke="currentColor"
-          strokeWidth="0.8"
-          transform={`rotate(${i * 11.25} 200 200)`}
-        />
-      ))}
-      {/* inner smaller ring */}
-      {Array.from({ length: 12 }).map((_, i) => (
-        <ellipse
-          key={`i${i}`}
-          cx="200"
-          cy="200"
-          rx="28"
-          ry="90"
-          stroke="currentColor"
-          strokeWidth="0.5"
-          opacity="0.6"
-          transform={`rotate(${i * 15} 200 200)`}
-        />
-      ))}
-    </svg>
-  );
-}
-
-function Particles() {
-  const dots = Array.from({ length: 28 }, (_, i) => ({
-    id: i,
-    left: (i * 53) % 100,
-    top: (i * 29) % 100,
-    size: i % 3 === 0 ? 5 : i % 3 === 1 ? 3 : 2,
-    dur: 5 + (i % 5) * 1.2,
-    delay: (i % 7) * 0.35,
-  }));
-  return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      {dots.map((d) => (
-        <span
-          key={d.id}
-          className="absolute rounded-full bg-[color:var(--gold)]"
-          style={{
-            left: `${d.left}%`,
-            top: `${d.top}%`,
-            width: d.size,
-            height: d.size,
-            opacity: 0.65,
-            animation: `particle-float ${d.dur}s ease-in-out ${d.delay}s infinite, particle-pulse ${d.dur * 1.4}s ease-in-out ${d.delay}s infinite`,
-          }}
-        />
-      ))}
-    </div>
   );
 }
