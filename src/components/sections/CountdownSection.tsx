@@ -4,7 +4,7 @@ import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { SectionDecor, GoldDivider } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
 
-const { motion, AnimatePresence } = motionReact;
+const { motion } = motionReact;
 
 function diff(targetISO: string) {
   const ms = Math.max(0, new Date(targetISO).getTime() - Date.now());
