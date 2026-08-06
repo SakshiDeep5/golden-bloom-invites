@@ -121,7 +121,7 @@ export function BotanicalBranch({ className, style, opacity = 0.25 }: { classNam
         return (
           <path
             key={i}
-            d={`M80 ${y} q${28 * dir} -12 ${46 * dir} -26 q-${26 * dir} -2 -${46 * dir} 26Z`}
+            d={`M80 ${y} q${28 * dir} -12 ${46 * dir} -26 q${-26 * dir} -2 ${-46 * dir} 26Z`}
             stroke="currentColor"
             strokeWidth="0.75"
             fill="currentColor"
