@@ -22,10 +22,12 @@ export function ContactVenueSection({ data }: { data: InvitationData }) {
   return (
     <section
       id="contact"
-      className="relative bg-[color:var(--sand)] px-4 py-24 sm:px-8 lg:py-32"
+      className="relative overflow-hidden bg-[color:var(--sand)] px-4 py-24 sm:px-8 lg:py-32"
       aria-label="Contact and venue"
     >
+      <SectionDecor variant="contact" />
       <SectionHeader eyebrow={contact.eyebrow} title={contact.title} intro={contact.intro} />
+
 
       <div className="mx-auto mt-16 grid max-w-4xl gap-6 md:grid-cols-2">
         {contact.cards.map((c, i) => (
