@@ -174,16 +174,10 @@ export function CountdownSection({ data }: { data: InvitationData }) {
                 filter: "drop-shadow(0 0 16px rgba(240,208,140,0.55))",
               }}
             >
-              <motion.span
-                key={`${c.label}-${c.value}`}
-                initial={{ y: "60%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="block"
-                style={{ color: "#F6E3B6" }}
-              >
+              <span className="block" style={{ color: "#F6E3B6" }}>
                 {mounted ? String(c.value).padStart(2, "0") : "--"}
-              </motion.span>
+              </span>
+
 
             </div>
 
