@@ -138,12 +138,13 @@ export function CountdownSection({ data }: { data: InvitationData }) {
             />
 
             {/* corner ornaments */}
-            {[
+            {([
               { top: 10, left: 10, bt: 1, bl: 1 },
               { top: 10, right: 10, bt: 1, br: 1 },
               { bottom: 10, left: 10, bb: 1, bl: 1 },
               { bottom: 10, right: 10, bb: 1, br: 1 },
-            ].map((o, k) => (
+            ] as Array<{ top?: number; left?: number; right?: number; bottom?: number; bt?: number; bl?: number; br?: number; bb?: number }>).map((o, k) => (
+
               <span
                 key={k}
                 aria-hidden="true"
