@@ -174,21 +174,17 @@ export function CountdownSection({ data }: { data: InvitationData }) {
                 filter: "drop-shadow(0 0 16px rgba(240,208,140,0.55))",
               }}
             >
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={`${c.label}-${c.value}`}
-                  initial={{ y: "60%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  exit={{ y: "-60%", opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0"
-                  style={{ color: "#F6E3B6" }}
+              <motion.span
+                key={`${c.label}-${c.value}`}
+                initial={{ y: "60%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="block"
+                style={{ color: "#F6E3B6" }}
+              >
+                {mounted ? String(c.value).padStart(2, "0") : "--"}
+              </motion.span>
 
-                >
-
-                  {mounted ? String(c.value).padStart(2, "0") : "--"}
-                </motion.span>
-              </AnimatePresence>
             </div>
 
             <span
