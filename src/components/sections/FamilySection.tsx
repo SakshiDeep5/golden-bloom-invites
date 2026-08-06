@@ -2,7 +2,9 @@ import { useState } from "react";
 import * as motionReact from "motion/react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { Modal } from "@/components/ui-premium/Modal";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { FamilySide, InvitationData } from "@/data/invitation";
+
 
 const { motion } = motionReact;
 
