@@ -2,7 +2,9 @@ import * as motionReact from "motion/react";
 import { CalendarDays, MapPin } from "lucide-react";
 import { scrollToSection } from "@/hooks/useLenis";
 import { personalize } from "@/hooks/useGuestName";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 import background from "@/assets/background.jpg";
 
 const { motion } = motionReact;
