@@ -2,7 +2,9 @@ import { useState, useRef } from "react";
 import * as motionReact from "motion/react";
 import { useInView } from "motion/react";
 import { Lightbox } from "@/components/ui-premium/Lightbox";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion, AnimatePresence } = motionReact;
 
