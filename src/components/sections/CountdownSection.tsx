@@ -182,14 +182,8 @@ export function CountdownSection({ data }: { data: InvitationData }) {
                   exit={{ y: "-60%", opacity: 0 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(140deg, #F6E3B6 0%, #FFF8E6 32%, #E4BE75 58%, #FFF6E0 78%, #E9CB90 100%)",
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    color: "transparent",
-                  }}
+                  style={{ color: "#F6E3B6" }}
+
                 >
 
                   {mounted ? String(c.value).padStart(2, "0") : "--"}
