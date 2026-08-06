@@ -79,6 +79,8 @@ export function HeroSection({ data }: { data: InvitationData }) {
       onMouseLeave={handleMouseLeave}
     >
       <style>{HERO_CSS}</style>
+      <SectionDecor variant="hero" />
+
 
       {/* ── Layer 1: paper texture vignette ── */}
       <div
