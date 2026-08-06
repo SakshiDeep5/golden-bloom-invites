@@ -201,6 +201,19 @@ export function OpeningAnimation({ onComplete }: Props) {
               </div>
 
               <div
+                id="halo-1"
+                aria-hidden="true"
+                className="pointer-events-none absolute size-40 rounded-full opacity-0"
+                style={{ border: "1px solid oklch(0.86 0.07 86 / 0.55)", boxShadow: "0 0 40px oklch(0.86 0.07 86 / 0.35)" }}
+              />
+              <div
+                id="halo-2"
+                aria-hidden="true"
+                className="pointer-events-none absolute size-40 rounded-full opacity-0"
+                style={{ border: "1px dashed oklch(0.86 0.07 86 / 0.4)" }}
+              />
+
+              <div
                 id="glitter"
                 className="pointer-events-none absolute inset-0 opacity-0"
                 aria-hidden="true"
@@ -212,6 +225,37 @@ export function OpeningAnimation({ onComplete }: Props) {
               />
             </div>
           </div>
+
+          {/* monogram reveal */}
+          <div
+            id="monogram"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-[22%] flex flex-col items-center gap-4 opacity-0"
+          >
+            <span
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1.6rem, 5vw, 3rem)",
+                backgroundImage: "linear-gradient(105deg,#B8904A,#FFF3D2,#E0BE7A,#FFF3D2,#B8904A)",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                filter: "drop-shadow(0 0 22px rgba(231,204,141,0.6))",
+              }}
+            >
+              Save The Date
+            </span>
+            <span
+              id="monogram-rule"
+              style={{
+                display: "block",
+                height: 1,
+                width: "min(46vw, 260px)",
+                background: "linear-gradient(90deg, transparent, oklch(0.86 0.07 86 / 0.9), transparent)",
+              }}
+            />
+          </div>
+
 
           <div
             id="bloom"
