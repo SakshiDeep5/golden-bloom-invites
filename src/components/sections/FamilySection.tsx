@@ -27,6 +27,8 @@ export function FamilySection({ data }: { data: InvitationData }) {
       aria-label="Meet the family"
     >
       <style>{GLOW_CSS}</style>
+      <SectionDecor variant="family" />
+
       <SectionHeader eyebrow={family.eyebrow} title={family.title} intro={family.intro} />
 
       <div className="mx-auto mt-16 grid max-w-5xl gap-8 md:grid-cols-2">
