@@ -144,29 +144,63 @@ function EventCard({ item, highlighted }: { item: EventItem; highlighted?: boole
   const Icon = ICONS[item.icon] ?? Sparkles;
   return (
     <article
-      className="glass lift flex h-full flex-col gap-5 p-8"
+      className="lift relative flex h-full flex-col gap-5 overflow-hidden p-8"
       style={{
-        borderRadius: "16px",
+        borderRadius: "24px",
+        background: highlighted
+          ? "linear-gradient(160deg, rgba(255,253,247,0.94) 0%, rgba(252,241,220,0.88) 55%, rgba(255,250,238,0.94) 100%)"
+          : "linear-gradient(160deg, rgba(255,253,248,0.8) 0%, rgba(248,240,226,0.72) 100%)",
+        backdropFilter: "blur(16px) saturate(150%)",
         border: highlighted
-          ? "1.5px solid rgba(200,164,92,0.65)"
-          : "1px solid rgba(200,164,92,0.25)",
+          ? "1.5px solid rgba(200,164,92,0.7)"
+          : "1px solid rgba(200,164,92,0.3)",
         animation: highlighted
           ? "gold-frame-pulse-active 3s ease-in-out infinite"
           : "gold-frame-pulse 4s ease-in-out infinite",
         transition: "border-color 0.6s, box-shadow 0.6s",
       }}
     >
+      {/* top gold gradient hairline */}
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          insetInline: 0,
+          top: 0,
+          height: 3,
+          background: "linear-gradient(90deg, transparent, #E0C387, #8B6A20, #E0C387, transparent)",
+          opacity: highlighted ? 1 : 0.55,
+        }}
+      />
+      {/* watermark mandala */}
+      <svg
+        viewBox="0 0 200 200"
+        aria-hidden="true"
+        style={{ position: "absolute", right: -46, top: -46, width: 210, height: 210, color: "var(--gold)", opacity: highlighted ? 0.14 : 0.08 }}
+        fill="none"
+      >
+        {Array.from({ length: 14 }).map((_, i) => (
+          <ellipse key={i} cx="100" cy="100" rx="26" ry="86" stroke="currentColor" strokeWidth="0.7" transform={`rotate(${i * 12.85} 100 100)`} />
+        ))}
+        <circle cx="100" cy="100" r="94" stroke="currentColor" strokeWidth="0.5" />
+      </svg>
+      {/* corner ornaments */}
+      <span aria-hidden="true" style={{ position: "absolute", top: 14, left: 14, width: 16, height: 16, borderTop: "1px solid rgba(200,164,92,0.55)", borderLeft: "1px solid rgba(200,164,92,0.55)", borderTopLeftRadius: 8 }} />
+      <span aria-hidden="true" style={{ position: "absolute", bottom: 14, right: 14, width: 16, height: 16, borderBottom: "1px solid rgba(200,164,92,0.55)", borderRight: "1px solid rgba(200,164,92,0.55)", borderBottomRightRadius: 8 }} />
+
       {/* icon badge */}
       <span
         style={{
+          position: "relative",
           display: "grid",
           placeItems: "center",
-          width: 56,
-          height: 56,
+          width: 60,
+          height: 60,
           borderRadius: "50%",
-          border: "1px solid rgba(200,164,92,0.45)",
-          background: "rgba(200,164,92,0.08)",
-          color: "var(--gold-deep)",
+          border: "1px solid rgba(200,164,92,0.6)",
+          background: "radial-gradient(circle at 32% 28%, rgba(255,250,232,0.95), rgba(233,206,150,0.55))",
+          color: "#8B6A20",
+          boxShadow: "0 0 22px -2px rgba(200,164,92,0.55), inset 0 1px 0 rgba(255,255,255,0.8)",
         }}
       >
         <Icon className="size-5" />
@@ -175,27 +209,32 @@ function EventCard({ item, highlighted }: { item: EventItem; highlighted?: boole
       {/* heading — glowing gold */}
       <h3
         style={{
+          position: "relative",
           fontFamily: "var(--font-display)",
-          fontSize: "1.5rem",
-          lineHeight: 1.2,
-          background: "linear-gradient(135deg, #8B6A20 0%, #C8A14A 45%, #8B6A20 100%)",
+          fontSize: "1.65rem",
+          lineHeight: 1.15,
+          backgroundImage: "linear-gradient(105deg, #6B5533 0%, #B8904A 28%, #E7CE96 50%, #B8904A 72%, #6B5533 100%)",
+          backgroundSize: "220% auto",
           WebkitBackgroundClip: "text",
+          backgroundClip: "text",
           WebkitTextFillColor: "transparent",
-          filter: "drop-shadow(0 0 6px rgba(200,160,80,0.3))",
+          filter: "drop-shadow(0 0 10px rgba(200,160,80,0.4))",
+          animation: "heading-shimmer 9s linear infinite",
         }}
       >
         {item.name}
       </h3>
 
-      <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+      <p className="relative text-sm leading-relaxed text-muted-foreground">{item.description}</p>
       <span className="gold-rule" aria-hidden="true" />
 
-      <dl className="flex flex-col gap-3 text-sm">
+      <dl className="relative flex flex-col gap-3 text-sm">
         <Row icon={<CalendarDays className="size-4" />} label="Date" value={item.date} />
         <Row icon={<Clock className="size-4" />} label="Time" value={item.time} />
         <Row icon={<MapPin className="size-4" />} label="Venue" value={item.venue} />
         <Row icon={<Shirt className="size-4" />} label="Dress code" value={item.dressCode} />
       </dl>
+
 
       {/* capsule gold button */}
       <a
