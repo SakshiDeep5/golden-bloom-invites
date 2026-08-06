@@ -23,7 +23,8 @@ export function ThankYouSection({ data }: { data: InvitationData }) {
       className="relative overflow-hidden px-4 py-28 text-center sm:px-8 lg:py-36"
       style={{ background: "var(--gradient-ivory)" }}
       aria-label="Thank you"
-    >
+      <SectionDecor variant="thankyou" />
+
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {PETALS.map((p) => (
           <span
