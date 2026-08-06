@@ -2,7 +2,9 @@ import * as motionReact from "motion/react";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { PremiumButton } from "@/components/ui-premium/PremiumButton";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 import contactFemale from "@/assets/contact-female.jpg";
 import contactMale from "@/assets/contact-male.jpg";
 
