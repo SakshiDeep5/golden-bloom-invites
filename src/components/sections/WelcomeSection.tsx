@@ -31,7 +31,9 @@ export function WelcomeSection({ data, guestName }: Props) {
       style={{ background: "var(--gradient-ivory)" }}
       aria-label="Welcome"
     >
+      <SectionDecor variant="welcome" />
       {/* existing section background veil — unchanged */}
+
       <div
         className="pointer-events-none absolute inset-0"
         style={{ background: "var(--gradient-veil)" }}
