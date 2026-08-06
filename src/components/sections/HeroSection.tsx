@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as motionReact from "motion/react";
 import { PremiumButton } from "@/components/ui-premium/PremiumButton";
 import { scrollToSection } from "@/hooks/useLenis";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion, useScroll, useTransform } = motionReact;
 
