@@ -23,7 +23,7 @@ export function FamilySection({ data }: { data: InvitationData }) {
   return (
     <section
       id="family"
-      className="relative bg-[color:var(--sand)] px-4 py-24 sm:px-8 lg:py-32"
+      className="relative overflow-hidden bg-[color:var(--sand)] px-4 py-24 sm:px-8 lg:py-32"
       aria-label="Meet the family"
     >
       <style>{GLOW_CSS}</style>
