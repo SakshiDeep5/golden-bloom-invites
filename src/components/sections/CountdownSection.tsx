@@ -171,12 +171,7 @@ export function CountdownSection({ data }: { data: InvitationData }) {
                 fontFamily: "var(--font-display)",
                 fontSize: "clamp(2.4rem, 7vw, 4rem)",
                 lineHeight: "1.1",
-                backgroundImage:
-                  "linear-gradient(140deg, #F6E3B6 0%, #FFF8E6 32%, #E4BE75 58%, #FFF6E0 78%, #E9CB90 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                filter: "drop-shadow(0 0 16px rgba(240,208,140,0.6))",
+                filter: "drop-shadow(0 0 16px rgba(240,208,140,0.55))",
               }}
             >
               <AnimatePresence mode="popLayout" initial={false}>
@@ -187,7 +182,16 @@ export function CountdownSection({ data }: { data: InvitationData }) {
                   exit={{ y: "-60%", opacity: 0 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="absolute inset-0"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(140deg, #F6E3B6 0%, #FFF8E6 32%, #E4BE75 58%, #FFF6E0 78%, #E9CB90 100%)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    color: "transparent",
+                  }}
                 >
+
                   {mounted ? String(c.value).padStart(2, "0") : "--"}
                 </motion.span>
               </AnimatePresence>
