@@ -492,6 +492,8 @@ export function StorySection({ data }: { data: InvitationData }) {
         padding: "80px 0 100px",
       }}
     >
+      <SectionDecor variant="story" />
+
       {/* ── paper grain texture overlay ── */}
       <div
         aria-hidden="true"
