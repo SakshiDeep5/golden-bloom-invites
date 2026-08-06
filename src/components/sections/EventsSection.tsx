@@ -3,7 +3,9 @@ import * as motionReact from "motion/react";
 import { Cake, ChevronLeft, ChevronRight, Clock, Gem, MapPin, Shirt, Sparkles, CalendarDays } from "lucide-react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { cn } from "@/lib/utils";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { EventItem, InvitationData } from "@/data/invitation";
+
 
 const { motion, AnimatePresence } = motionReact;
 
