@@ -4,7 +4,9 @@ import { Heart, CheckCircle2 } from "lucide-react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { PremiumButton } from "@/components/ui-premium/PremiumButton";
 import { cn } from "@/lib/utils";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion, AnimatePresence } = motionReact;
 
