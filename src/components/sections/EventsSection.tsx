@@ -35,7 +35,8 @@ export function EventsSection({ data }: { data: InvitationData }) {
       aria-label="Events"
     >
       <style>{GLOW_CSS}</style>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72" style={{ background: "var(--gradient-veil)" }} aria-hidden="true" />
+      <SectionDecor variant="events" />
+
 
       <SectionHeader eyebrow={events.eyebrow} title={events.title} intro={events.intro} />
 
