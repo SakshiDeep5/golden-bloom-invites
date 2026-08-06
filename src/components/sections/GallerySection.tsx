@@ -3,7 +3,9 @@ import * as motionReact from "motion/react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { Lightbox } from "@/components/ui-premium/Lightbox";
 import { cn } from "@/lib/utils";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { InvitationData } from "@/data/invitation";
+
 
 const { motion } = motionReact;
 
