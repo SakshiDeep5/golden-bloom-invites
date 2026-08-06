@@ -90,19 +90,31 @@ export function SectionHeader({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        className="glow-heading"
         style={{
           fontFamily: "var(--font-display)",
           fontWeight: 400,
           fontSize: "clamp(2.2rem, 5vw, 3.6rem)",
           lineHeight: 1.06,
           letterSpacing: "-0.015em",
-          color: isLight ? "var(--ivory)" : "var(--ink)",
           position: "relative",
           marginBottom: "1rem",
+          backgroundImage: isLight
+            ? "linear-gradient(105deg, #F6E3B6 0%, #FFF6E2 30%, #E8C87E 52%, #FFF6E2 72%, #F0D9A4 100%)"
+            : "linear-gradient(105deg, #6B5533 0%, #B8904A 26%, #E7CE96 48%, #B8904A 70%, #6B5533 100%)",
+          backgroundSize: "220% auto",
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          filter: isLight
+            ? "drop-shadow(0 0 18px rgba(240,214,150,0.5))"
+            : "drop-shadow(0 1px 0 rgba(255,252,240,0.7)) drop-shadow(0 0 16px rgba(200,164,92,0.35))",
+          animation: "heading-shimmer 9s linear infinite",
         }}
       >
         {title}
       </motion.h2>
+
 
       {/* ── gold ornament rule ── */}
       <motion.div
