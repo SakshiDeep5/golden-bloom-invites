@@ -4,7 +4,9 @@ import { Quote } from "lucide-react";
 import { SectionHeader } from "@/components/ui-premium/SectionHeader";
 import { PremiumButton } from "@/components/ui-premium/PremiumButton";
 import { Modal } from "@/components/ui-premium/Modal";
+import { SectionDecor } from "@/components/ui-premium/SectionDecor";
 import type { Blessing, InvitationData } from "@/data/invitation";
+
 
 const { motion } = motionReact;
 
